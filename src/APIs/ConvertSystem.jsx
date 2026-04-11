@@ -17,8 +17,8 @@ export default function ConverSysteme() {
   const { setResultValue } = useContext(ResultCurrencySymboleContext);
   const { Amount } = useContext(AmountCurrencySymboleContext);
   //
-  let ApiKey = "3u2EcBzZ9AxCV6T1OVHTh48Hcf19lUwr";
-  let ApiURL = `https://api.currencybeacon.com/v1/convert?api_key=${ApiKey}&from=${FromCurr}&to=${ToCurr}&amount=${Amount}`;
+  const key = import.meta.env.VITE_API_KEY;
+  let ApiURL = `https://api.currencybeacon.com/v1/convert?api_key=${key}&from=${FromCurr}&to=${ToCurr}&amount=${Amount}`;
 
   useEffect(() => {
     axios
@@ -27,10 +27,8 @@ export default function ConverSysteme() {
         setResultValue(response.data.value.toFixed(2));
       })
       .catch(function (error) {
-        // handle error
         console.error("Error fetching currency data:", error);
       });
   }, [ToCurr, FromCurr, Amount]);
-  // Render the select component with the fetched options
   return <></>;
 }

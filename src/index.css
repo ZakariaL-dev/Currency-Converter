@@ -1,5 +1,21 @@
 @import "tailwindcss";
 
-body{
-    background-color: rgb(246, 242, 214);
+body {
+  background-color: rgb(246, 242, 214);
+}
+
+.turn {
+  animation: turnHalf 1s ease-in-out;
+}
+
+@keyframes turnHalf {
+  0% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-180deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
 }

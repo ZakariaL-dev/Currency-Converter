@@ -8,7 +8,8 @@ export default function ToCurrenciesNames() {
   const [CurrencyNames, setCurrencyNames] = useState(null);
   const { ToCurr, setToCurr } = useContext(ToCurrencySymboleContext);
 
-  let ApiURL = `https://api.currencyfreaks.com/v2.0/supported-currencies`;
+  let ApiURL = import.meta.env.VITE_Curr_NAME_URL;
+  
   useEffect(() => {
     axios
       .get(ApiURL)

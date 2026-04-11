@@ -28,6 +28,18 @@ function App() {
   const [Amount, setAmount] = useState(1);
   const [ResultValue, setResultValue] = useState(null);
 
+  const [turn, setTurn] = useState(false);
+
+  function ReverseCurr() {
+    setTurn(true);
+    setFromCurr(ToCurr);
+    setToCurr(FromCurr);
+    setResultValue(null);
+    setTimeout(() => {
+      setTurn(false);
+    }, 1500);
+  }
+
   return (
     <FromCurrencySymboleContext.Provider value={{ FromCurr, setFromCurr }}>
       <ToCurrencySymboleContext.Provider value={{ ToCurr, setToCurr }}>
@@ -66,7 +78,13 @@ function App() {
                 <FromCurrenciesNames />
                 {/*  */}
                 <div className="w-full text-center my-5">
-                  <Fab aria-label="delete" color="primary" size="large">
+                  <Fab
+                    aria-label="delete"
+                    color="primary"
+                    size="large"
+                    onClick={ReverseCurr}
+                    className={turn ? "turn" : ""}
+                  >
                     <FaArrowDownLong className="text-2xl" />
                   </Fab>
                 </div>
@@ -93,7 +111,7 @@ function App() {
                     <h2>
                       {Amount} {FromCurr} = {ResultValue} {ToCurr}
                     </h2>
-                    <p>Last updated: 10:09:56</p>
+                    {/* <p>Last updated: 10:09:56</p> */}
                   </div>
                   <div>
                     <Button startIcon={<TfiReload />}>Refresh</Button>
